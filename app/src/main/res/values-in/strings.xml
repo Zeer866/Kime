@@ -2174,4 +2174,16 @@
     <string name="settings_translate_into_auto">Otomatis (%1$s)</string>
     <string name="settings_translate_into_auto_none">Otomatis</string>
     <string name="settings_translate_into_body">“Otomatis” menggunakan bahasa ponsel Anda. Jika ponsel Anda menggunakan bahasa Inggris, atau bahasa yang tidak dapat menjadi tujuan terjemahan Knit, Knit menggunakan bahasa yang Anda pakai untuk menulis.</string>
+
+    <string name="settings_performance_title">Performa dan memori</string>
+    <string name="settings_performance_subtitle">Periksa penggunaan memori aplikasi dan kosongkan memori gambar sementara</string>
+    <string name="performance_title">Performa dan memori</string>
+    <string name="performance_intro">Kime membatasi cache memori gambar secara otomatis. Ponsel dengan RAM lebih kecil mendapat cache yang lebih kecil.</string>
+    <string name="performance_heap_title">Memori aplikasi</string>
+    <string name="performance_heap_note">Ini adalah heap aplikasi, bukan seluruh RAM ponsel.</string>
+    <string name="performance_heap_value">%1$s MB digunakan · %2$s MB tersedia untuk aplikasi</string>
+    <string name="performance_clear_title">Kosongkan memori gambar</string>
+    <string name="performance_clear_subtitle">Mengosongkan bitmap gambar yang tersimpan di cache. Gambar mungkin perlu waktu sedikit lebih lama untuk muncul kembali.</string>
+    <string name="performance_clear_button">Kosongkan cache gambar</string>
+    <string name="performance_cleared">Memori gambar dikosongkan</string>
 </resources>

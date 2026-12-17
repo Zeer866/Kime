@@ -6,7 +6,7 @@ export component MainWindow inherits Window {
     preferred-height: 640px;
     background: #101820;
 
-    in-out property <string> feedback_text: "Tu perfil todavía no se guarda en el dispositivo.";
+    in-out property <string> feedback_text: "Tu perfil se guarda solo en este dispositivo.";
     callback save_profile(string, string);
 
     VerticalBox {
@@ -42,12 +42,12 @@ export component MainWindow inherits Window {
             color: #b8c5d1;
         }
 
-        status-input := TextInput {
+        status-input := LineEdit {
             text: "";
         }
 
         Button {
-            text: "Validar perfil";
+            text: "Guardar perfil";
             clicked => {
                 root.save_profile(name-input.text, status-input.text);
             }
@@ -61,7 +61,7 @@ export component MainWindow inherits Window {
         }
 
         Text {
-            text: "Esta pantalla es una prueba local. La persistencia y la sincronización se implementarán después.";
+            text: "Tu nombre y estado se guardan localmente. La sincronización llegará en otra etapa.";
             color: #8293a3;
             wrap: word-wrap;
             horizontal-alignment: center;

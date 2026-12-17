@@ -1,4 +1,5 @@
 pub mod domain;
+pub mod profile_store;
 
 use domain::Profile;
 

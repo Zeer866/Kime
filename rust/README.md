@@ -40,3 +40,7 @@ The existing Android application in `:app` remains the production app. The Rust 
 6. Switch packaging only after parity tests, upgrade/data migration tests, signing continuity, and release reproducibility checks pass.
 
 The existing Kotlin app must remain available until the Rust implementation passes those gates.
+
+## Local profile storage prototype
+
+`src/profile_store.rs` provides a platform-neutral JSON profile store with validated reads and atomic replacement writes. The platform layer must pass an app-private file path before using it. This prototype store is separate from the production Kotlin DataStore/identity implementation; it is not yet connected to the Slint screen and must not be used to migrate production identity keys or existing user data. Unit tests cover a missing profile, a save/load round trip, and invalid stored data.

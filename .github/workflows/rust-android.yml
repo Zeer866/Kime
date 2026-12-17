@@ -50,6 +50,11 @@ jobs:
       - name: Install cargo-apk2
         run: cargo install cargo-apk2 --version 1.6.0 --locked
 
+      - name: Install native build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes pkg-config libfontconfig1-dev
+
       - name: Run Rust domain tests
         working-directory: rust
         run: cargo test --lib

@@ -1,0 +1,33 @@
+import { Button, VerticalBox } from "std-widgets.slint";
+
+export component MainWindow inherits Window {
+    title: "Kime";
+    preferred-width: 360px;
+    preferred-height: 640px;
+    background: #101820;
+
+    VerticalBox {
+        alignment: center;
+        padding: 24px;
+        spacing: 16px;
+
+        Text {
+            text: "Kime";
+            color: #f4f7fb;
+            font-size: 30px;
+            horizontal-alignment: center;
+        }
+
+        Text {
+            text: "Interfaz Rust + Slint en preparación";
+            color: #b8c5d1;
+            horizontal-alignment: center;
+            wrap: word-wrap;
+        }
+
+        Button {
+            text: "Continuar";
+            enabled: false;
+        }
+    }
+}

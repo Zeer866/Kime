@@ -48,3 +48,7 @@ The existing Kotlin app must remain available until the Rust implementation pass
 ## Slint profile screen integration
 
 The Android prototype now loads and saves the editable display name and status through `ProfileStore`, using `AndroidApp::internal_data_path()` for an app-private `kime-profile.json` file. The Slint fields are bound to component properties so Rust can populate them on launch. This storage belongs only to the separate `app.getknit.knit.rustprototype` package; it is not shared with the production Kotlin app, is not encrypted, and does not migrate identity keys or existing profile records.
+
+## Profile customization
+
+The prototype profile now includes a short bio (up to 160 characters) and a validated accent-color preset. Both values are saved and restored with the display name and status. Older prototype JSON profiles remain readable because the new fields have defaults. Supported colors: `#32B8A6`, `#5B8DEF`, `#A879E8`, `#E49A45`, and `#E56B8A`. Avatar selection is not included yet; it needs a dedicated Android image-picker and safe app-private image-copy flow.

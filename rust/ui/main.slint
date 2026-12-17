@@ -1,4 +1,4 @@
-import { Button, TextInput, VerticalBox } from "std-widgets.slint";
+import { Button, LineEdit, VerticalBox } from "std-widgets.slint";
 
 export component MainWindow inherits Window {
     title: "Kime";
@@ -33,7 +33,7 @@ export component MainWindow inherits Window {
             color: #b8c5d1;
         }
 
-        name-input := TextInput {
+        name-input := LineEdit {
             text: "Kime User";
         }
 

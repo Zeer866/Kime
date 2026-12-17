@@ -1,5 +1,7 @@
 pub mod domain;
 
+use domain::Profile;
+
 slint::include_modules!();
 
 #[cfg(target_os = "android")]

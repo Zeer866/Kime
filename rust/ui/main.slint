@@ -8,8 +8,10 @@ export component MainWindow inherits Window {
 
     in-out property <string> profile_name: "Kime User";
     in-out property <string> profile_status: "";
+    in-out property <string> profile_bio: "";
+    in-out property <string> profile_accent_color: "#32B8A6";
     in-out property <string> feedback_text: "Tu perfil se guarda solo en este dispositivo.";
-    callback save_profile(string, string);
+    callback save_profile(string, string, string, string);
 
     VerticalBox {
         alignment: center;
@@ -48,10 +50,34 @@ export component MainWindow inherits Window {
             text <=> root.profile_status;
         }
 
+        Text {
+            text: "Descripción";
+            color: #b8c5d1;
+        }
+
+        bio-input := LineEdit {
+            text <=> root.profile_bio;
+        }
+
+        Text {
+            text: "Color de perfil";
+            color: #b8c5d1;
+        }
+
+        color-input := LineEdit {
+            text <=> root.profile_accent_color;
+        }
+
+        Text {
+            text: "Colores: #32B8A6, #5B8DEF, #A879E8, #E49A45, #E56B8A";
+            color: #8293a3;
+            wrap: word-wrap;
+        }
+
         Button {
             text: "Guardar perfil";
             clicked => {
-                root.save_profile(root.profile_name, root.profile_status);
+                root.save_profile(root.profile_name, root.profile_status, root.profile_bio, root.profile_accent_color);
             }
         }
 

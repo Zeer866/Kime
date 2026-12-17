@@ -89,9 +89,9 @@ import app.getknit.knit.ui.review.RateReviewDialog
 import app.getknit.knit.ui.review.ReviewPromptInbox
 import app.getknit.knit.ui.search.SearchScreen
 import app.getknit.knit.ui.settings.AppearanceScreen
-import app.getknit.knit.ui.settings.PerformanceScreen
 import app.getknit.knit.ui.settings.BackgroundRunningScreen
 import app.getknit.knit.ui.settings.ChatSettingsScreen
+import app.getknit.knit.ui.settings.PerformanceScreen
 import app.getknit.knit.ui.settings.SettingsScreen
 import app.getknit.knit.ui.share.ShareInbox
 import app.getknit.knit.ui.share.ShareTargetScreen

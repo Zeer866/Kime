@@ -1,3 +1,5 @@
+pub mod domain;
+
 slint::include_modules!();
 
 #[cfg(target_os = "android")]

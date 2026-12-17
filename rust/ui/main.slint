@@ -6,6 +6,8 @@ export component MainWindow inherits Window {
     preferred-height: 640px;
     background: #101820;
 
+    in-out property <string> profile_name: "Kime User";
+    in-out property <string> profile_status: "";
     in-out property <string> feedback_text: "Tu perfil se guarda solo en este dispositivo.";
     callback save_profile(string, string);
 
@@ -34,7 +36,7 @@ export component MainWindow inherits Window {
         }
 
         name-input := LineEdit {
-            text: "Kime User";
+            text <=> root.profile_name;
         }
 
         Text {
@@ -43,13 +45,13 @@ export component MainWindow inherits Window {
         }
 
         status-input := LineEdit {
-            text: "";
+            text <=> root.profile_status;
         }
 
         Button {
             text: "Guardar perfil";
             clicked => {
-                root.save_profile(name-input.text, status-input.text);
+                root.save_profile(root.profile_name, root.profile_status);
             }
         }
 

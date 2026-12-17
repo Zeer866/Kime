@@ -44,3 +44,7 @@ The existing Kotlin app must remain available until the Rust implementation pass
 ## Local profile storage prototype
 
 `src/profile_store.rs` provides a platform-neutral JSON profile store with validated reads and atomic replacement writes. The platform layer must pass an app-private file path before using it. This prototype store is separate from the production Kotlin DataStore/identity implementation; it is not yet connected to the Slint screen and must not be used to migrate production identity keys or existing user data. Unit tests cover a missing profile, a save/load round trip, and invalid stored data.
+
+## Slint profile screen integration
+
+The Android prototype now loads and saves the editable display name and status through `ProfileStore`, using `AndroidApp::internal_data_path()` for an app-private `kime-profile.json` file. The Slint fields are bound to component properties so Rust can populate them on launch. This storage belongs only to the separate `app.getknit.knit.rustprototype` package; it is not shared with the production Kotlin app, is not encrypted, and does not migrate identity keys or existing profile records.

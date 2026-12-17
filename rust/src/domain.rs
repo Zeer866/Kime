@@ -18,7 +18,7 @@ pub enum ValidationError {
     MessageTooLong,
 }
 
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct Profile {
     pub display_name: String,
     pub status: String,

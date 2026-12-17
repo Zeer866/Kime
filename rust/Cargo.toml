@@ -2,6 +2,7 @@
 name = "kime-rust"
 version = "0.1.0"
 edition = "2024"
+rust-version = "1.95"
 publish = false
 
 [lib]
@@ -13,3 +14,31 @@ slint = { version = "1.19.1", features = ["backend-android-activity-06"] }
 
 [build-dependencies]
 slint-build = "1.19.1"
+
+# This package ID is intentionally separate from the production Kotlin app
+# so installing the prototype cannot overwrite or access its user data.
+[package.metadata.android]
+package = "app.getknit.knit.rustprototype"
+build_targets = ["aarch64-linux-android"]
+apk_name = "kime-rust-prototype"
+
+[package.metadata.android.sdk]
+min_sdk_version = 29
+target_sdk_version = 35
+
+[package.metadata.android.application]
+label = "Kime Rust Prototype"
+has_code = false
+
+[[package.metadata.android.application.activity]]
+name = "android.app.NativeActivity"
+exported = true
+config_changes = "orientation|keyboardHidden|screenSize"
+
+[[package.metadata.android.application.activity.meta_data]]
+name = "android.app.lib_name"
+value = "kime_rust"
+
+[[package.metadata.android.application.activity.intent_filter]]
+actions = ["android.intent.action.MAIN"]
+categories = ["android.intent.category.LAUNCHER"]

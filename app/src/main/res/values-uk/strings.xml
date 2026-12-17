@@ -2318,4 +2318,16 @@
     <string name="settings_translate_into_auto">Автоматично (%1$s)</string>
     <string name="settings_translate_into_auto_none">Автоматично</string>
     <string name="settings_translate_into_body">Автоматично — мова вашого телефона. Якщо це англійська або мова, на яку Knit не перекладає, — мова, якою ви пишете.</string>
+
+    <string name="settings_performance_title">Продуктивність і пам’ять</string>
+    <string name="settings_performance_subtitle">Перегляньте використання пам’яті застосунком і звільніть тимчасову пам’ять зображень</string>
+    <string name="performance_title">Продуктивність і пам’ять</string>
+    <string name="performance_intro">Kime автоматично обмежує кеш зображень у пам’яті. На телефонах із меншим обсягом RAM кеш буде меншим.</string>
+    <string name="performance_heap_title">Пам’ять застосунку</string>
+    <string name="performance_heap_note">Це купа пам’яті застосунку, а не вся RAM телефона.</string>
+    <string name="performance_heap_value">Використано %1$s МБ · доступно застосунку %2$s МБ</string>
+    <string name="performance_clear_title">Звільнити пам’ять зображень</string>
+    <string name="performance_clear_subtitle">Звільняє місце від кешованих зображень. Після цього вони можуть з’являтися трохи повільніше.</string>
+    <string name="performance_clear_button">Очистити кеш зображень</string>
+    <string name="performance_cleared">Пам’ять зображень очищено</string>
 </resources>

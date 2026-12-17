@@ -52,12 +52,12 @@ jobs:
 
       - name: Build Rust + Slint APK
         working-directory: rust
-        run: cargo apk2 build --target aarch64-linux-android --lib --release
+        run: cargo apk2 build --target aarch64-linux-android --lib
 
       - name: Upload prototype APK
         uses: actions/upload-artifact@v4
         with:
           name: kime-rust-prototype-arm64
-          path: rust/target/release/apk/*.apk
+          path: rust/target/debug/apk/*.apk
           if-no-files-found: error
           retention-days: 14

@@ -1,0 +1,16 @@
+[package]
+name = "kime-rust"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+name = "kime_rust"
+crate-type = ["cdylib"]
+
+[dependencies]
+android-activity = "0.6"
+slint = { version = "1.15", default-features = false, features = ["backend-android-activity-06", "renderer-software"] }
+
+[build-dependencies]
+slint-build = "1.15"

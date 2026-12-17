@@ -49,6 +49,10 @@ impl ProfileStore {
             .map_err(ProfileStoreError::InvalidProfile)?;
         validated.set_status(stored.status)
             .map_err(ProfileStoreError::InvalidProfile)?;
+        validated.set_bio(stored.bio)
+            .map_err(ProfileStoreError::InvalidProfile)?;
+        validated.set_accent_color(stored.accent_color)
+            .map_err(ProfileStoreError::InvalidProfile)?;
         Ok(Some(validated))
     }
 
@@ -58,6 +62,10 @@ impl ProfileStore {
         let mut validated = Profile::new(profile.display_name.clone())
             .map_err(ProfileStoreError::InvalidProfile)?;
         validated.set_status(profile.status.clone())
+            .map_err(ProfileStoreError::InvalidProfile)?;
+        validated.set_bio(profile.bio.clone())
+            .map_err(ProfileStoreError::InvalidProfile)?;
+        validated.set_accent_color(profile.accent_color.clone())
             .map_err(ProfileStoreError::InvalidProfile)?;
 
         let parent = self.path.parent().unwrap_or_else(|| Path::new("."));

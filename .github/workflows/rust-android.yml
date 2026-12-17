@@ -50,6 +50,10 @@ jobs:
       - name: Install cargo-apk2
         run: cargo install cargo-apk2 --version 1.6.0 --locked
 
+      - name: Run Rust domain tests
+        working-directory: rust
+        run: cargo test --lib
+
       - name: Build Rust + Slint APK
         working-directory: rust
         run: cargo apk2 build --target aarch64-linux-android --lib

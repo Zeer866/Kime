@@ -2174,4 +2174,16 @@
     <string name="settings_translate_into_auto">自动（%1$s）</string>
     <string name="settings_translate_into_auto_none">自动</string>
     <string name="settings_translate_into_body">选择「自动」时，默认使用手机的系统语言。如果系统语言是英语，或 Knit 不支持翻译成该语言，则改用你写消息时使用的语言。</string>
+
+    <string name="settings_performance_title">性能与内存</string>
+    <string name="settings_performance_subtitle">查看应用内存使用情况并清理临时图像内存</string>
+    <string name="performance_title">性能与内存</string>
+    <string name="performance_intro">Kime 会自动限制图像内存缓存。RAM 较少的手机会使用更小的缓存。</string>
+    <string name="performance_heap_title">应用内存</string>
+    <string name="performance_heap_note">这是应用堆内存，不是手机的全部 RAM。</string>
+    <string name="performance_heap_value">已使用 %1$s MB · 应用可用 %2$s MB</string>
+    <string name="performance_clear_title">清理图像内存</string>
+    <string name="performance_clear_subtitle">释放缓存的图像位图。清理后，图像再次显示可能会稍慢一些。</string>
+    <string name="performance_clear_button">清理图像缓存</string>
+    <string name="performance_cleared">图像内存已清理</string>
 </resources>

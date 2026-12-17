@@ -71,6 +71,13 @@ jobs:
           cache-cleanup: never # see ACTION PINS above
       - name: Assemble debug APK
         run: ./gradlew :app:assembleDebug --stacktrace --console=plain
+      - name: Upload Kime debug APK
+        uses: actions/upload-artifact@v7
+        with:
+          name: kime-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14
       - name: JVM unit tests
         run: ./gradlew :app:testDebugUnitTest --stacktrace --console=plain
       - name: Upload unit-test report

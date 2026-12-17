@@ -89,6 +89,7 @@ import app.getknit.knit.ui.review.RateReviewDialog
 import app.getknit.knit.ui.review.ReviewPromptInbox
 import app.getknit.knit.ui.search.SearchScreen
 import app.getknit.knit.ui.settings.AppearanceScreen
+import app.getknit.knit.ui.settings.PerformanceScreen
 import app.getknit.knit.ui.settings.BackgroundRunningScreen
 import app.getknit.knit.ui.settings.ChatSettingsScreen
 import app.getknit.knit.ui.settings.SettingsScreen
@@ -117,6 +118,7 @@ private object Routes {
     const val SETTINGS = "settings"
     const val CHAT_SETTINGS = "chatSettings"
     const val APPEARANCE = "appearance"
+    const val PERFORMANCE = "performance"
     const val STICKER_PACKS = "stickerPacks"
     const val STARTING_POINT = "startingPoint"
     const val BACKGROUND_RUNNING = "backgroundRunning"
@@ -671,6 +673,7 @@ fun KnitApp(startRoute: String? = null) {
                     onOpenProfile = { navController.navigate(Routes.PROFILE) },
                     onOpenChats = { navController.navigate(Routes.CHAT_SETTINGS) },
                     onOpenAppearance = { navController.navigate(Routes.APPEARANCE) },
+                    onOpenPerformance = { navController.navigate(Routes.PERFORMANCE) },
                     onOpenStartingPoint = { navController.navigate(Routes.STARTING_POINT) },
                     onOpenBackgroundRunning = { navController.navigate(Routes.BACKGROUND_RUNNING) },
                     onOpenRelays = { navController.navigate(Routes.INTERNET_RELAYS) },
@@ -685,6 +688,9 @@ fun KnitApp(startRoute: String? = null) {
             }
             composable(Routes.APPEARANCE) { entry ->
                 AppearanceScreen(onBack = { navController.popFrom(entry) })
+            }
+            composable(Routes.PERFORMANCE) { entry ->
+                PerformanceScreen(onBack = { navController.popFrom(entry) })
             }
             composable(Routes.CHAT_SETTINGS) { entry ->
                 ChatSettingsScreen(

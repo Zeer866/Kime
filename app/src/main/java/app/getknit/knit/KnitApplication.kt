@@ -1,8 +1,10 @@
 package app.getknit.knit
 
+import android.app.ActivityManager
 import android.app.Application
 import android.util.Log
 import androidx.lifecycle.ProcessLifecycleOwner
+import coil3.memory.MemoryCache
 import app.getknit.knit.crash.CrashHandler
 import app.getknit.knit.crash.crashStore
 import app.getknit.knit.crash.currentCrashEnvironment
@@ -202,6 +204,14 @@ class KnitApplication :
         ImageLoader
             .Builder(context)
             .diskCache(null)
+            // Keep decrypted image bitmaps from becoming a large, long-lived heap resident. Low-RAM devices
+            // get a smaller cache; the cache is still memory-only and can be cleared from Settings.
+            .memoryCache {
+                val lowRam = context.getSystemService(ActivityManager::class.java)?.isLowRamDevice == true
+                MemoryCache.Builder()
+                    .maxSizePercent(context, if (lowRam) 0.05 else 0.10)
+                    .build()
+            }
             .components { knitImageComponents(blobDao, linkCards, stickerPacks) }
             .build()
 

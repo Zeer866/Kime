@@ -2750,4 +2750,15 @@
     <string name="settings_translate_into_auto_none">Automatic</string>
     <string name="settings_translate_into_body">Automatic uses your phone\'s language. If your phone is in English, or in a language Knit can\'t translate into, it uses the language you write in.</string>
     <string name="translate_preview_draft" translatable="false">¿Vienes al parque más tarde?</string>
+    <string name="settings_performance_title">Performance and memory</string>
+    <string name="settings_performance_subtitle">Check app memory use and clear temporary image memory</string>
+    <string name="performance_title">Performance and memory</string>
+    <string name="performance_intro">Kime limits its image memory cache automatically. Phones with less RAM get a smaller cache.</string>
+    <string name="performance_heap_title">App memory</string>
+    <string name="performance_heap_note">This is the app heap, not all the phone\\'s RAM.</string>
+    <string name="performance_heap_value">%1$s MB used · %2$s MB available to the app</string>
+    <string name="performance_clear_title">Clear image memory</string>
+    <string name="performance_clear_subtitle">Frees cached image bitmaps. Images may take a moment longer to appear again.</string>
+    <string name="performance_clear_button">Clear image cache</string>
+    <string name="performance_cleared">Image memory cleared</string>
 </resources>

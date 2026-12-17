@@ -115,6 +115,7 @@ fun SettingsScreen(
     onOpenStartingPoint: () -> Unit = {},
     onOpenBackgroundRunning: () -> Unit = {},
     onOpenAppearance: () -> Unit = {},
+    onOpenPerformance: () -> Unit = {},
     viewModel: SettingsViewModel = koinViewModel(),
 ) {
     val header by viewModel.header.collectAsStateWithLifecycle()
@@ -163,6 +164,7 @@ fun SettingsScreen(
         onOpenChats = onOpenChats,
         onOpenStartingPoint = onOpenStartingPoint,
         onOpenAppearance = onOpenAppearance,
+        onOpenPerformance = onOpenPerformance,
         onToggleLowPower = viewModel::setLowPowerMode,
         onToggleWifiAware = viewModel::setWifiAwareOn,
         onToggleDirectLinks = viewModel::setDirectLinks,
@@ -190,6 +192,7 @@ internal fun SettingsScreenContent(
     onOpenChats: () -> Unit = {},
     onOpenStartingPoint: () -> Unit = {},
     onOpenAppearance: () -> Unit = {},
+    onOpenPerformance: () -> Unit = {},
     onToggleLowPower: (Boolean) -> Unit = {},
     onToggleWifiAware: (Boolean) -> Unit = {},
     onToggleDirectLinks: (Boolean) -> Unit = {},
@@ -388,6 +391,12 @@ internal fun SettingsScreenContent(
             // The phone itself: what Android lets Knit do in the background, a paired watch, and the preset the defaults
             // above come from — touched at onboarding and rarely after, so last.
             SettingsSection(stringResource(R.string.settings_section_this_phone))
+            NavigatingRow(
+                title = stringResource(R.string.settings_performance_title),
+                subtitle = stringResource(R.string.settings_performance_subtitle),
+                onClick = onOpenPerformance,
+                modifier = Modifier.testTag("settings_performance"),
+            )
             NavigatingRow(
                 title = stringResource(R.string.settings_background_title),
                 subtitle = stringResource(backgroundSummary(battery)),

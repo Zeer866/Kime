@@ -51,6 +51,7 @@ class SettingsScreenContentTest {
         lora: LoraSummary = LoraSummary(),
         onOpenLora: () -> Unit = {},
         onOpenAppearance: () -> Unit = {},
+        onOpenPerformance: () -> Unit = {},
         wifiAware: Boolean = true,
         calls: CallsSummary = CallsSummary(),
         onOpenCalls: () -> Unit = {},
@@ -92,6 +93,7 @@ class SettingsScreenContentTest {
                     onOpenProfile = onOpenProfile,
                     onOpenChats = onOpenChats,
                     onOpenAppearance = onOpenAppearance,
+                    onOpenPerformance = onOpenPerformance,
                     wifiAware = wifiAware,
                     onToggleWifiAware = onToggleWifiAware,
                     onToggleDirectLinks = onToggleDirectLinks,
@@ -135,6 +137,14 @@ class SettingsScreenContentTest {
         render(header = ProfileHeader(name = "Cool Fox", alias = null))
 
         compose.onAllNodesWithText("Cool Fox", substring = true).assertCountEquals(1)
+    }
+
+    @Test
+    fun thePerformanceRowOpensThePerformanceScreen() {
+        var opened = 0
+        render(onOpenPerformance = { opened++ })
+        compose.onNodeWithTag("settings_performance").performScrollTo().performClick()
+        assertEquals(1, opened)
     }
 
     /** Typing, link previews, content filtering and large downloads live behind one row, which opens Settings › Chats. */

@@ -27,6 +27,8 @@ pub fn android_main(app: slint::android::AndroidApp) {
             Some(Ok(Some(profile))) => {
                 window.set_profile_name(profile.display_name.into());
                 window.set_profile_status(profile.status.into());
+                window.set_profile_bio(profile.bio.into());
+                window.set_profile_accent_color(profile.accent_color.into());
                 window.set_feedback_text("Perfil local cargado.".into());
             }
             Some(Ok(None)) => {
@@ -41,16 +43,18 @@ pub fn android_main(app: slint::android::AndroidApp) {
         }
     }
 
-    app.on_save_profile(move |name, status| {
+    app.on_save_profile(move |name, status, bio, accent_color| {
         let result = Profile::new(name.to_string()).and_then(|mut profile| {
             profile.set_status(status.to_string())?;
+            profile.set_bio(bio.to_string())?;
+            profile.set_accent_color(accent_color.to_string())?;
             Ok(profile)
         });
 
         let message = match result {
             Ok(profile) => match store.as_ref() {
                 Some(store) => match store.save(&profile) {
-                    Ok(()) => format!("Perfil guardado en este dispositivo: {}.", profile.display_name),
+                    Ok(()) => format!("Perfil guardado: {} · {}.", profile.display_name, profile.accent_color),
                     Err(error) => format!("No se pudo guardar el perfil: {error:?}"),
                 },
                 None => "No se encontró el almacenamiento privado de Android.".to_owned(),

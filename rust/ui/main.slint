@@ -1,4 +1,4 @@
-import { Button, VerticalBox } from "std-widgets.slint";
+import { Button, TextInput, VerticalBox } from "std-widgets.slint";
 
 export component MainWindow inherits Window {
     title: "Kime";
@@ -6,10 +6,13 @@ export component MainWindow inherits Window {
     preferred-height: 640px;
     background: #101820;
 
+    in-out property <string> feedback_text: "Tu perfil todavía no se guarda en el dispositivo.";
+    callback save_profile(string, string);
+
     VerticalBox {
         alignment: center;
         padding: 24px;
-        spacing: 16px;
+        spacing: 14px;
 
         Text {
             text: "Kime";
@@ -19,15 +22,49 @@ export component MainWindow inherits Window {
         }
 
         Text {
-            text: "Interfaz Rust + Slint en preparación";
-            color: #b8c5d1;
+            text: "Tu perfil";
+            color: #f4f7fb;
+            font-size: 22px;
             horizontal-alignment: center;
-            wrap: word-wrap;
+        }
+
+        Text {
+            text: "Nombre visible";
+            color: #b8c5d1;
+        }
+
+        name-input := TextInput {
+            text: "Kime User";
+        }
+
+        Text {
+            text: "Estado";
+            color: #b8c5d1;
+        }
+
+        status-input := TextInput {
+            text: "";
         }
 
         Button {
-            text: "Continuar";
-            enabled: false;
+            text: "Validar perfil";
+            clicked => {
+                root.save_profile(name-input.text, status-input.text);
+            }
+        }
+
+        Text {
+            text: root.feedback_text;
+            color: #b8c5d1;
+            wrap: word-wrap;
+            horizontal-alignment: center;
+        }
+
+        Text {
+            text: "Esta pantalla es una prueba local. La persistencia y la sincronización se implementarán después.";
+            color: #8293a3;
+            wrap: word-wrap;
+            horizontal-alignment: center;
         }
     }
 }

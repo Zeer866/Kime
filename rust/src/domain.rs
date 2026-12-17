@@ -6,6 +6,8 @@
 /// Limits applied to user-editable display data before it reaches the UI.
 pub const MAX_DISPLAY_NAME_CHARS: usize = 32;
 pub const MAX_STATUS_CHARS: usize = 80;
+pub const MAX_BIO_CHARS: usize = 160;
+pub const DEFAULT_ACCENT_COLOR: &str = "#32B8A6";
 pub const MAX_MESSAGE_CHARS: usize = 4_000;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -13,6 +15,8 @@ pub enum ValidationError {
     EmptyDisplayName,
     DisplayNameTooLong,
     StatusTooLong,
+    BioTooLong,
+    InvalidAccentColor,
     EmptyConversationId,
     EmptyMessage,
     MessageTooLong,
@@ -22,7 +26,13 @@ pub enum ValidationError {
 pub struct Profile {
     pub display_name: String,
     pub status: String,
+    #[serde(default)]
+    pub bio: String,
+    #[serde(default = "default_accent_color")]
+    pub accent_color: String,
 }
+
+fn default_accent_color() -> String { DEFAULT_ACCENT_COLOR.to_owned() }
 
 impl Profile {
     pub fn new(display_name: impl Into<String>) -> Result<Self, ValidationError> {
@@ -37,7 +47,27 @@ impl Profile {
         Ok(Self {
             display_name,
             status: String::new(),
+            bio: String::new(),
+            accent_color: default_accent_color(),
         })
+    }
+
+    pub fn set_bio(&mut self, bio: impl Into<String>) -> Result<(), ValidationError> {
+        let bio = bio.into().trim().to_owned();
+        if bio.chars().count() > MAX_BIO_CHARS {
+            return Err(ValidationError::BioTooLong);
+        }
+        self.bio = bio;
+        Ok(())
+    }
+
+    pub fn set_accent_color(&mut self, color: impl Into<String>) -> Result<(), ValidationError> {
+        let color = color.into().trim().to_ascii_uppercase();
+        if !["#32B8A6", "#5B8DEF", "#A879E8", "#E49A45", "#E56B8A"].contains(&color.as_str()) {
+            return Err(ValidationError::InvalidAccentColor);
+        }
+        self.accent_color = color;
+        Ok(())
     }
 
     pub fn set_status(&mut self, status: impl Into<String>) -> Result<(), ValidationError> {

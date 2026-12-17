@@ -4,21 +4,38 @@ This directory is the isolated starting point for the Rust + Slint application.
 
 ## Current scope
 
-- Rust dynamic library crate for the Android NativeActivity backend.
-- Slint UI entry screen to validate the UI toolchain.
+- Rust dynamic library crate for Slint Android NativeActivity.
+- Initial Slint screen used to validate the UI toolchain.
+- Cargo Android packaging metadata for an installable arm64 prototype.
+- GitHub Actions workflow that builds and uploads the prototype APK.
 - No production messaging, identity, storage, encryption, or radio code has been migrated yet.
+
+## Build the Android prototype
+
+The prototype targets Android API 29+ and arm64:
+
+```sh
+rustup target add aarch64-linux-android
+cargo install cargo-apk2 --version 1.6.0
+cd rust
+cargo apk2 build --target aarch64-linux-android --lib --release
+```
+
+The APK is generated under `rust/target/release/apk/`. GitHub Actions runs the same build on pushes to `rust-migration` and uploads the APK as the `kime-rust-prototype-arm64` artifact.
+
+The prototype uses the temporary package ID `app.getknit.knit.rustprototype`. This is intentional: installing it cannot overwrite the production Kotlin app or share its private data. Do not change it to `app.getknit.knit` until the full migration, data compatibility, signing, and upgrade tests are complete.
 
 ## Important
 
-The existing Android application in `:app` remains the production app. This scaffold is deliberately not wired into the Android Gradle packaging or release workflows yet, so it cannot replace or produce the Kime APK on its own.
+The existing Android application in `:app` remains the production app. The Rust APK is only a UI/toolchain proof; it is not a replacement Kime messenger and currently has no chat, profile, encryption, persistence, Bluetooth, Wi-Fi Aware, or mesh functionality.
 
 ## Next migration stages
 
-1. Build and launch the Slint NativeActivity on an Android device/emulator while preserving the current application ID and minimum Android version.
+1. Launch and exercise the Slint prototype on a real Android device; verify lifecycle, touch, rendering, and memory.
 2. Define stable Rust interfaces for identity, encrypted message envelopes, persistence, and transport.
 3. Port and verify protocol/crypto/storage modules with compatibility fixtures before switching any live traffic.
 4. Add Android platform adapters for Bluetooth LE, Wi-Fi Aware, permissions, foreground services, and lifecycle.
 5. Recreate screens and settings in Slint, then migrate feature-by-feature behind testable boundaries.
-6. Switch packaging only after parity tests, upgrade/data migration tests, and release reproducibility checks pass.
+6. Switch packaging only after parity tests, upgrade/data migration tests, signing continuity, and release reproducibility checks pass.
 
 The existing Kotlin app must remain available until the Rust implementation passes those gates.

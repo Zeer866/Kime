@@ -2222,4 +2222,16 @@
     <string name="settings_translate_into_auto">Automatisch (%1$s)</string>
     <string name="settings_translate_into_auto_none">Automatisch</string>
     <string name="settings_translate_into_body">„Automatisch“ nimmt die Sprache deines Smartphones. Ist es auf Englisch oder auf eine Sprache eingestellt, in die Knit nicht übersetzen kann, nimmt es die Sprache, in der du schreibst.</string>
+
+    <string name="settings_performance_title">Leistung und Speicher</string>
+    <string name="settings_performance_subtitle">Speichernutzung der App prüfen und temporären Bildspeicher leeren</string>
+    <string name="performance_title">Leistung und Speicher</string>
+    <string name="performance_intro">Kime begrenzt den Bildspeicher automatisch. Telefone mit weniger RAM erhalten einen kleineren Cache.</string>
+    <string name="performance_heap_title">App-Speicher</string>
+    <string name="performance_heap_note">Dies ist der App-Heap, nicht der gesamte RAM des Telefons.</string>
+    <string name="performance_heap_value">%1$s MB verwendet · %2$s MB für die App verfügbar</string>
+    <string name="performance_clear_title">Bildspeicher leeren</string>
+    <string name="performance_clear_subtitle">Gibt zwischengespeicherte Bilddaten frei. Bilder werden möglicherweise etwas langsamer angezeigt.</string>
+    <string name="performance_clear_button">Bild-Cache leeren</string>
+    <string name="performance_cleared">Bildspeicher geleert</string>
 </resources>

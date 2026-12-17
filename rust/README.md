@@ -6,9 +6,10 @@ This directory is the isolated starting point for the Rust + Slint application.
 
 - Rust dynamic library crate for Slint Android NativeActivity.
 - Initial Slint screen used to validate the UI toolchain.
+- First portable domain models for profiles, conversation summaries, and message drafts, with input validation and unit tests.
 - Cargo Android packaging metadata for an installable arm64 prototype.
 - GitHub Actions workflow that builds and uploads the prototype APK.
-- No production messaging, identity, storage, encryption, or radio code has been migrated yet.
+- No production messaging, identity, storage, encryption, or radio code has been migrated yet. The domain models are provisional UI-facing types and are not the production database or encrypted wire format.
 
 ## Build the Android prototype
 
@@ -18,10 +19,10 @@ The prototype targets Android API 29+ and arm64:
 rustup target add aarch64-linux-android
 cargo install cargo-apk2 --version 1.6.0
 cd rust
-cargo apk2 build --target aarch64-linux-android --lib --release
+cargo apk2 build --target aarch64-linux-android --lib
 ```
 
-The APK is generated under `rust/target/release/apk/`. GitHub Actions runs the same build on pushes to `rust-migration` and uploads the APK as the `kime-rust-prototype-arm64` artifact.
+The debug APK is generated under `rust/target/debug/apk/` and is intended only for prototype testing. GitHub Actions runs the same build on pushes to `rust-migration` and uploads the APK as the `kime-rust-prototype-arm64` artifact.
 
 The prototype uses the temporary package ID `app.getknit.knit.rustprototype`. This is intentional: installing it cannot overwrite the production Kotlin app or share its private data. Do not change it to `app.getknit.knit` until the full migration, data compatibility, signing, and upgrade tests are complete.
 

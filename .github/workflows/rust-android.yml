@@ -1,0 +1,59 @@
+name: Rust Android prototype
+
+on:
+  push:
+    branches: [rust-migration]
+    paths:
+      - "rust/**"
+      - ".github/workflows/rust-android.yml"
+  pull_request:
+    branches: [rust-migration]
+    paths:
+      - "rust/**"
+      - ".github/workflows/rust-android.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rust-android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-android-apk:
+    name: Build Slint APK (arm64)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android
+
+      - name: Install Android SDK and NDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android NDK
+        run: |
+          sdkmanager "platforms;android-35" "build-tools;35.0.0" "ndk;27.2.12479018"
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/27.2.12479018" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_ROOT=$ANDROID_HOME/ndk/27.2.12479018" >> "$GITHUB_ENV"
+
+      - name: Install cargo-apk2
+        run: cargo install cargo-apk2 --version 1.6.0 --locked
+
+      - name: Build Rust + Slint APK
+        working-directory: rust
+        run: cargo apk2 build --target aarch64-linux-android --lib --release
+
+      - name: Upload prototype APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: kime-rust-prototype-arm64
+          path: rust/target/release/apk/*.apk
+          if-no-files-found: error
+          retention-days: 14
